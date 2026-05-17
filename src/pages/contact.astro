@@ -1,0 +1,548 @@
+---
+import Base from '~/layouts/Base.astro';
+import { site, whatsappHref } from '~/data/site';
+import BookButton from '~/components/BookButton.astro';
+---
+
+<Base
+  title="Contact"
+  description="Get in touch with Pastel Guest House. Book direct on WhatsApp — we usually reply within the hour."
+>
+  <header class="page-head section">
+    <div class="container-narrow">
+      <p class="eyebrow">Contact</p>
+      <h1 class="page-head__title reveal title-reveal">Say <em>hello.</em></h1>
+      <p class="lead">
+        The fastest way to reach us is WhatsApp — we usually reply within the hour during business hours. Book direct for the standing {site.directDiscountPct}% guest discount.
+      </p>
+
+      <div class="page-head__stamp reveal">
+        <span class="page-head__stamp-label">We reply within</span>
+        <span class="page-head__stamp-divider" aria-hidden="true"></span>
+        <span class="page-head__stamp-value">1 hour</span>
+        <span class="page-head__stamp-meta">during business hours</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="contact section">
+    <div class="container contact__grid">
+      <div class="contact__card reveal">
+        <span class="contact__card-bracket contact__card-bracket--tl" aria-hidden="true"></span>
+        <span class="contact__card-bracket contact__card-bracket--br" aria-hidden="true"></span>
+
+        <p class="eyebrow contact__kicker">
+          <span class="hairline" aria-hidden="true"></span>
+          Direct line
+        </p>
+
+        <h2 class="contact__h">Reach us</h2>
+
+        <ul class="contact__list">
+          <li class="contact__row">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="contact__chip">
+              <span class="contact__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <path d="M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.892c0 2.096.549 4.142 1.595 5.945L0 24l6.335-1.652a11.93 11.93 0 005.71 1.448h.005c6.582 0 11.941-5.336 11.944-11.894 0-3.176-1.24-6.165-3.495-8.413z"/>
+                </svg>
+              </span>
+              <span class="contact__chip-body">
+                <span class="contact__chip-label">WhatsApp</span>
+                <span class="contact__chip-value">{site.phoneDisplay}</span>
+                <span class="contact__chip-hint">Tap to open a chat</span>
+              </span>
+              <span class="contact__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+
+          <li class="contact__row">
+            <a href={`tel:${site.phoneTel}`} class="contact__chip">
+              <span class="contact__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.72 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0122 16.92z"/>
+                </svg>
+              </span>
+              <span class="contact__chip-body">
+                <span class="contact__chip-label">Call</span>
+                <span class="contact__chip-value">{site.phoneDisplay}</span>
+                <span class="contact__chip-hint">Mon — Sun, 7am to 8pm</span>
+              </span>
+              <span class="contact__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+
+          <li class="contact__row">
+            <a href={`mailto:${site.email}`} class="contact__chip">
+              <span class="contact__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zM22 6l-10 7L2 6"/>
+                </svg>
+              </span>
+              <span class="contact__chip-body">
+                <span class="contact__chip-label">Email</span>
+                <span class="contact__chip-value">{site.email}</span>
+                <span class="contact__chip-hint">Best for longer queries</span>
+              </span>
+              <span class="contact__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+
+          <li class="contact__row contact__row--static">
+            <span class="contact__icon contact__icon--static" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </span>
+            <div class="contact__chip-body">
+              <span class="contact__chip-label">Find us</span>
+              <span class="contact__chip-value">{site.address.line1}</span>
+              <span class="contact__chip-hint">{site.address.city}, {site.address.province} {site.address.postcode}</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="contact__card-cta">
+          <BookButton size="lg" label="Book on WhatsApp" badge={`−${site.directDiscountPct}%`} />
+        </div>
+      </div>
+
+      <form class="contact__form reveal" method="post" action="https://formspree.io/f/your-id" aria-label="Enquiry form" data-enquiry>
+        <p class="eyebrow contact__kicker">
+          <span class="hairline" aria-hidden="true"></span>
+          Send a message
+        </p>
+        <h2 class="contact__h">Or send a quick enquiry.</h2>
+        <p class="contact__lead">
+          We reply same day — most often within the hour during business hours.
+        </p>
+
+        <div class="field">
+          <label for="name" class="field__label">
+            <span class="field__num">№ 01</span>
+            <span>Your name</span>
+          </label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="First and last" required />
+        </div>
+
+        <div class="field">
+          <label for="email" class="field__label">
+            <span class="field__num">№ 02</span>
+            <span>Email address</span>
+          </label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="checkin" class="field__label">
+              <span class="field__num">№ 03</span>
+              <span>Check-in</span>
+            </label>
+            <input id="checkin" name="checkin" type="date" />
+          </div>
+          <div class="field">
+            <label for="checkout" class="field__label">
+              <span class="field__num">№ 04</span>
+              <span>Check-out</span>
+            </label>
+            <input id="checkout" name="checkout" type="date" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="guests" class="field__label">
+            <span class="field__num">№ 05</span>
+            <span>Guests</span>
+          </label>
+          <select id="guests" name="guests">
+            <option value="1">1 guest</option>
+            <option value="2" selected>2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message" class="field__label">
+            <span class="field__num">№ 06</span>
+            <span>Your message</span>
+          </label>
+          <textarea id="message" name="message" rows="5" placeholder="A few words about your stay — purpose, preferences, anything we should know…" required></textarea>
+        </div>
+
+        <div class="contact__submit">
+          <button type="submit" class="btn btn-primary contact__submit-btn">
+            Send enquiry
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+              <path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <p class="contact__pledge">
+            <span class="contact__pledge-dot" aria-hidden="true"></span>
+            <span><strong>Same-day reply.</strong> Usually within an hour during business hours.</span>
+          </p>
+        </div>
+
+        <p class="contact__note">
+          Form submissions are routed via Formspree.
+          <strong>Replace the form action URL before launch.</strong>
+        </p>
+
+        <p class="contact__success" role="status" aria-live="polite" data-enquiry-success>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Sent. We'll be in touch shortly — check your inbox for our reply.
+        </p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const forms = document.querySelectorAll<HTMLFormElement>('[data-enquiry]');
+  forms.forEach((form) => {
+    if (form.dataset.bound) return;
+    form.dataset.bound = 'true';
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.classList.add('is-success');
+    });
+  });
+</script>
+
+<style>
+  .page-head { padding-block: clamp(5rem, 4rem + 6vw, 10rem) clamp(2rem, 1.5rem + 2vw, 4rem); }
+  .page-head__title {
+    margin-block: var(--s-4) var(--s-5);
+    text-wrap: balance;
+  }
+  .page-head__title em { font-style: italic; font-weight: 400; color: var(--c-leaf); }
+
+  .page-head__stamp {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--s-3) var(--s-5);
+    margin-top: var(--s-6);
+    padding: var(--s-4) var(--s-5);
+    background: var(--c-bg-soft);
+    border: 1px solid var(--c-line);
+    position: relative;
+  }
+  .page-head__stamp::before,
+  .page-head__stamp::after {
+    content: "";
+    position: absolute;
+    width: 14px; height: 14px;
+  }
+  .page-head__stamp::before {
+    top: 0; left: 0;
+    border-top: 1px solid var(--c-brass);
+    border-left: 1px solid var(--c-brass);
+  }
+  .page-head__stamp::after {
+    bottom: 0; right: 0;
+    border-bottom: 1px solid var(--c-brass);
+    border-right: 1px solid var(--c-brass);
+  }
+  .page-head__stamp-label {
+    font-size: 0.7rem;
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--c-ink-muted);
+  }
+  .page-head__stamp-divider {
+    width: 1px;
+    height: 18px;
+    background: var(--c-brass);
+    opacity: 0.4;
+  }
+  .page-head__stamp-value {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.5rem;
+    color: var(--c-leaf);
+  }
+  .page-head__stamp-meta {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--c-ink-muted);
+    margin-left: var(--s-2);
+  }
+
+  .contact__grid {
+    display: grid;
+    gap: var(--s-8);
+  }
+
+  .contact__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-3);
+    margin-bottom: var(--s-3);
+  }
+
+  .contact__h {
+    font-size: var(--t-h2);
+    margin: 0 0 var(--s-4) 0;
+    text-wrap: balance;
+  }
+
+  .contact__card {
+    position: relative;
+    background: var(--c-bg-soft);
+    padding: var(--s-7) var(--s-7) var(--s-7);
+    border: 1px solid var(--c-line);
+  }
+  .contact__card-bracket {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+  }
+  .contact__card-bracket--tl {
+    top: 0; left: 0;
+    border-top: 1px solid var(--c-brass);
+    border-left: 1px solid var(--c-brass);
+  }
+  .contact__card-bracket--br {
+    bottom: 0; right: 0;
+    border-bottom: 1px solid var(--c-brass);
+    border-right: 1px solid var(--c-brass);
+  }
+
+  .contact__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+
+  .contact__row { list-style: none; }
+
+  .contact__chip {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    align-items: center;
+    gap: var(--s-4);
+    padding: var(--s-3) var(--s-4);
+    background: var(--c-bg);
+    border: 1px solid var(--c-line);
+    color: var(--c-ink);
+    transition: transform 360ms var(--ease-out-soft),
+                border-color var(--dur-fast) var(--ease-out-soft);
+  }
+  .contact__row--static .contact__chip,
+  .contact__row--static {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    align-items: center;
+    gap: var(--s-4);
+    padding: var(--s-3) var(--s-4);
+    background: var(--c-bg);
+    border: 1px solid var(--c-line);
+  }
+  .contact__chip:hover {
+    transform: translateX(4px);
+    border-color: var(--c-leaf);
+  }
+
+  .contact__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--c-bg-soft);
+    color: var(--c-leaf);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--c-line);
+    transition: background var(--dur-fast) var(--ease-out-soft),
+                color var(--dur-fast) var(--ease-out-soft);
+  }
+  .contact__chip:hover .contact__icon {
+    background: var(--c-leaf);
+    color: var(--c-bg);
+    border-color: var(--c-leaf);
+  }
+  .contact__icon--static { background: var(--c-bg-soft); color: var(--c-brass); }
+
+  .contact__chip-body { display: flex; flex-direction: column; line-height: 1.3; }
+  .contact__chip-label {
+    font-size: 0.66rem;
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--c-ink-muted);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .contact__chip-value {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    margin-bottom: 2px;
+    color: var(--c-ink);
+  }
+  .contact__chip-hint {
+    font-size: 0.74rem;
+    color: var(--c-ink-muted);
+  }
+
+  .contact__arrow {
+    font-family: var(--font-display);
+    color: var(--c-brass);
+    transition: transform var(--dur-base) var(--ease-out-soft);
+  }
+  .contact__chip:hover .contact__arrow { transform: translateX(4px); }
+
+  .contact__card-cta { margin-top: var(--s-6); }
+
+  @media (max-width: 540px) {
+    .contact__card { padding: var(--s-6) var(--s-5); }
+    .contact__chip { padding: var(--s-3); gap: var(--s-3); }
+    .contact__chip-value { font-size: 0.98rem; word-break: break-word; }
+    .contact__chip-hint { font-size: 0.7rem; }
+    .contact__chip,
+    .contact__row--static {
+      grid-template-columns: 40px 1fr auto;
+    }
+    .contact__row--static {
+      grid-template-columns: 40px 1fr;
+    }
+    .contact__icon { width: 40px; height: 40px; }
+  }
+
+  .contact__form {
+    position: relative;
+    padding-block: var(--s-3);
+  }
+
+  .contact__lead { color: var(--c-ink-muted); margin-bottom: var(--s-7); }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    margin-bottom: var(--s-5);
+  }
+
+  .field__label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--s-3);
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--c-ink-muted);
+  }
+  .field__num {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.95rem;
+    color: var(--c-brass);
+    letter-spacing: 0;
+    text-transform: none;
+    min-width: 2.2rem;
+  }
+
+  .contact__form input,
+  .contact__form textarea,
+  .contact__form select {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--c-line);
+    border-radius: 0;
+    padding: var(--s-3) 0;
+    font-size: 1rem;
+    color: var(--c-ink);
+    transition: border-color var(--dur-fast) var(--ease-out-soft),
+                background var(--dur-fast) var(--ease-out-soft);
+  }
+  .contact__form input:focus,
+  .contact__form textarea:focus,
+  .contact__form select:focus {
+    outline: none;
+    border-bottom-color: var(--c-leaf);
+    background: linear-gradient(to bottom, transparent 0%, rgba(190, 122, 138, 0.04) 100%);
+  }
+  .contact__form input::placeholder,
+  .contact__form textarea::placeholder {
+    color: var(--c-ink-muted);
+    opacity: 0.6;
+  }
+
+  .field-row {
+    display: grid;
+    gap: var(--s-5);
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (max-width: 480px) {
+    .field-row { grid-template-columns: 1fr; }
+  }
+
+  .contact__submit {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    margin-top: var(--s-6);
+  }
+  .contact__submit-btn {
+    align-self: flex-start;
+    gap: var(--s-2);
+    min-height: 56px;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+  .contact__pledge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--c-ink-muted);
+    margin: 0;
+  }
+  .contact__pledge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--c-leaf);
+    flex-shrink: 0;
+  }
+  .contact__pledge strong { color: var(--c-ink); font-weight: 500; }
+
+  .contact__note {
+    margin-top: var(--s-5);
+    font-size: 0.78rem;
+    color: var(--c-ink-muted);
+  }
+
+  .contact__success {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--s-4);
+    font-size: 0.88rem;
+    color: var(--c-leaf);
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity 400ms var(--ease-out-soft),
+                transform 400ms var(--ease-out-soft);
+  }
+  .contact__form.is-success .contact__success {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (min-width: 900px) {
+    .contact__grid { grid-template-columns: 1fr 1.1fr; gap: var(--s-9); align-items: start; }
+  }
+</style>

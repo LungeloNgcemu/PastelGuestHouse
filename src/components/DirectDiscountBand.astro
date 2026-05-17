@@ -1,0 +1,342 @@
+---
+import { site } from '~/data/site';
+import BookButton from '~/components/BookButton.astro';
+
+interface Props {
+  inline?: boolean;
+}
+
+const { inline = false } = Astro.props;
+
+// Subtle SVG grain — encoded inline as a data URI.
+const grain =
+  "url(\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.24  0 0 0 0 0.16  0 0 0 0 0.18  0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
+---
+
+<aside class:list={['band', { 'band--inline': inline }]} aria-label="Book direct offer">
+  <div class="band__texture" style={`background-image: ${grain};`} aria-hidden="true"></div>
+
+  <span class="band__bracket band__bracket--tl" aria-hidden="true"></span>
+  <span class="band__bracket band__bracket--tr" aria-hidden="true"></span>
+  <span class="band__bracket band__bracket--bl" aria-hidden="true"></span>
+  <span class="band__bracket band__bracket--br" aria-hidden="true"></span>
+
+  <div class="container band__inner">
+    <div class="band__text reveal">
+      <p class="eyebrow band__eyebrow">
+        <span class="hairline" aria-hidden="true"></span>
+        Direct guest offer
+      </p>
+
+      <h2 class="band__title reveal title-reveal">
+        Book direct.
+        <em>Pay less. Talk to us.</em>
+      </h2>
+
+      <p class="band__lead">
+        Send us a WhatsApp and we'll hold the room ourselves — no middleman, no booking platform tacking on a fee. Mention this page and we'll apply our standing direct-guest discount.
+      </p>
+
+      <ul class="band__points" data-stagger="80">
+        <li class="reveal">
+          <span class="band__tick" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12l4 4 10-10"/>
+            </svg>
+          </span>
+          <span><strong>No middleman</strong> — your message lands with us, not a call centre.</span>
+        </li>
+        <li class="reveal">
+          <span class="band__tick" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12l4 4 10-10"/>
+            </svg>
+          </span>
+          <span><strong>Lower nightly rate</strong> — {site.directDiscountPct}% off the listed price when you book direct.</span>
+        </li>
+        <li class="reveal">
+          <span class="band__tick" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12l4 4 10-10"/>
+            </svg>
+          </span>
+          <span><strong>Same warm welcome</strong> — every guest stays as a guest, not a code.</span>
+        </li>
+      </ul>
+    </div>
+
+    <aside class="band__stamp reveal" aria-label={`Save ${site.directDiscountPct} percent`}>
+      <div class="band__stamp-num">
+        <span class="band__stamp-minus" aria-hidden="true">−</span>
+        <span class="band__stamp-fig">{site.directDiscountPct}</span>
+        <span class="band__stamp-pct">%</span>
+      </div>
+      <span class="band__stamp-rule" aria-hidden="true"></span>
+      <p class="band__stamp-label">
+        <span>Off every</span>
+        <span>direct booking</span>
+      </p>
+
+      <div class="band__stamp-cta">
+        <BookButton size="lg" label="Book on WhatsApp" />
+        <p class="band__stamp-note">
+          <span class="band__stamp-dot" aria-hidden="true"></span>
+          We reply within the hour
+        </p>
+      </div>
+    </aside>
+  </div>
+</aside>
+
+<style>
+  .band {
+    position: relative;
+    background: var(--c-bg-soft);
+    padding-block: var(--section-y);
+    border-block: 1px solid var(--c-line);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .band--inline { padding-block: clamp(2.5rem, 2rem + 3vw, 5rem); }
+
+  .band__texture {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.55;
+    mix-blend-mode: multiply;
+    background-size: 220px 220px;
+    pointer-events: none;
+  }
+
+  .band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 18% 30%, rgba(201, 160, 130, 0.12), transparent 55%),
+      radial-gradient(circle at 82% 80%, rgba(190, 122, 138, 0.10), transparent 60%);
+    pointer-events: none;
+  }
+
+  /* ── Corner brackets framing the band ─────────────────── */
+  .band__bracket {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .band__bracket--tl {
+    top: 22px; left: max(22px, var(--gutter));
+    border-top: 1px solid var(--c-brass);
+    border-left: 1px solid var(--c-brass);
+  }
+  .band__bracket--tr {
+    top: 22px; right: max(22px, var(--gutter));
+    border-top: 1px solid var(--c-brass);
+    border-right: 1px solid var(--c-brass);
+  }
+  .band__bracket--bl {
+    bottom: 22px; left: max(22px, var(--gutter));
+    border-bottom: 1px solid var(--c-brass);
+    border-left: 1px solid var(--c-brass);
+  }
+  .band__bracket--br {
+    bottom: 22px; right: max(22px, var(--gutter));
+    border-bottom: 1px solid var(--c-brass);
+    border-right: 1px solid var(--c-brass);
+  }
+
+  /* ── Inner grid ───────────────────────────────────────── */
+  .band__inner {
+    position: relative;
+    display: grid;
+    gap: var(--s-8);
+    align-items: center;
+  }
+
+  .band__eyebrow { display: inline-flex; align-items: center; gap: var(--s-3); margin-bottom: 0; }
+  .band__eyebrow .hairline { margin-bottom: 0; }
+
+  .band__title {
+    font-size: clamp(2rem, 1.5rem + 2.5vw, 3.25rem);
+    line-height: 1.05;
+    margin-top: var(--s-3);
+    text-wrap: balance;
+  }
+  .band__title em {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--c-leaf);
+    margin-top: 0.25em;
+  }
+
+  .band__lead {
+    color: var(--c-ink-muted);
+    max-width: 52ch;
+    margin-top: var(--s-4);
+  }
+
+  .band__points {
+    list-style: none;
+    margin: var(--s-6) 0 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+  .band__points li {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: var(--s-3);
+    align-items: start;
+    color: var(--c-ink);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  .band__points li strong {
+    font-weight: 500;
+    color: var(--c-ink);
+  }
+  .band__points li span:last-child { color: var(--c-ink-muted); }
+  .band__points li span:last-child strong { color: var(--c-ink); }
+
+  .band__tick {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--c-bg);
+    color: var(--c-brass);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--c-brass);
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  /* ── Right side: the discount stamp ───────────────────── */
+  .band__stamp {
+    position: relative;
+    background: var(--c-bg);
+    padding: var(--s-7) var(--s-7) var(--s-6);
+    border: 1px solid var(--c-line);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: 0 24px 60px -28px rgba(61, 42, 46, 0.25);
+    overflow: hidden;
+  }
+
+  .band__stamp::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    background: linear-gradient(225deg, rgba(201, 160, 130, 0.12), transparent 60%);
+    pointer-events: none;
+  }
+
+  .band__stamp-num {
+    display: inline-flex;
+    align-items: flex-start;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--c-leaf);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    margin-bottom: var(--s-4);
+  }
+  .band__stamp-minus {
+    font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
+    font-weight: 200;
+    color: var(--c-brass);
+    margin-right: 0.04em;
+    line-height: 1;
+  }
+  .band__stamp-fig {
+    font-size: clamp(5rem, 3rem + 6vw, 8.5rem);
+  }
+  .band__stamp-pct {
+    font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem);
+    color: var(--c-brass);
+    margin-left: 0.05em;
+    margin-top: 0.18em;
+  }
+
+  .band__stamp-rule {
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--c-brass);
+    margin-bottom: var(--s-3);
+  }
+
+  .band__stamp-label {
+    margin: 0 0 var(--s-6) 0;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--c-ink-muted);
+    line-height: 1.4;
+  }
+  .band__stamp-label span { display: block; }
+
+  .band__stamp-cta {
+    margin-top: auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+
+  .band__stamp-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--c-ink-muted);
+    margin: 0;
+  }
+  .band__stamp-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--c-leaf);
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 820px) {
+    .band__inner {
+      grid-template-columns: 1.35fr 1fr;
+      gap: var(--s-9);
+    }
+  }
+  @media (min-width: 1100px) {
+    .band__inner {
+      grid-template-columns: 1.5fr 1fr;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .band__bracket { width: 20px; height: 20px; }
+    .band__bracket--tl, .band__bracket--tr { top: 14px; }
+    .band__bracket--bl, .band__bracket--br { bottom: 14px; }
+    .band__stamp { padding: var(--s-5) var(--s-5) var(--s-5); }
+    .band__stamp-fig { font-size: clamp(4rem, 18vw, 6rem); }
+    .band__stamp-minus { font-size: clamp(2.25rem, 9vw, 3rem); }
+    .band__stamp-pct { font-size: clamp(1.6rem, 7vw, 2.25rem); }
+    .band__points li {
+      grid-template-columns: 20px 1fr;
+      gap: var(--s-2);
+      font-size: 0.88rem;
+    }
+    .band__tick { width: 20px; height: 20px; }
+  }
+</style>

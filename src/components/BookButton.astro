@@ -1,0 +1,68 @@
+---
+import { site } from '~/data/site';
+
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+  variant?: 'primary' | 'ghost' | 'on-image';
+  label?: string;
+  fullWidth?: boolean;
+  /** Optional badge shown to the right of the label (e.g. "−10%"). */
+  badge?: string;
+  class?: string;
+}
+
+const {
+  size = 'md',
+  variant = 'primary',
+  label = 'Book Now',
+  fullWidth = false,
+  badge,
+  class: extraClass = '',
+} = Astro.props;
+---
+
+<a
+  href={site.bookingUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  class:list={[
+    'btn',
+    'book-btn',
+    `btn-${variant}`,
+    `book-btn--${size}`,
+    { 'book-btn--full': fullWidth, 'book-btn--has-badge': !!badge },
+    extraClass,
+  ]}
+  aria-label={`${label} — book by WhatsApp, opens in a new tab`}
+>
+  <span class="book-btn__label">{label}</span>
+  {badge && <span class="book-btn__badge" aria-hidden="true">{badge}</span>}
+</a>
+
+<style>
+  .book-btn { gap: 0.55rem; }
+  .book-btn--sm { min-height: 40px; padding: 0.5rem 1.25rem; font-size: 0.85rem; }
+  .book-btn--lg { min-height: 56px; padding: 1rem 2rem; font-size: 1rem; }
+  .book-btn--full { width: 100%; }
+
+  .book-btn--has-badge { padding-right: 0.5rem; }
+  .book-btn--has-badge.book-btn--sm { padding-right: 0.4rem; }
+  .book-btn--has-badge.book-btn--lg { padding-right: 0.6rem; }
+
+  .book-btn__badge {
+    display: inline-flex;
+    align-items: center;
+    height: 1.65em;
+    padding: 0 0.55rem;
+    background: var(--c-brass);
+    color: var(--c-bg);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.72em;
+    letter-spacing: 0.04em;
+    border-radius: 999px;
+    line-height: 1;
+    transition: background var(--dur-fast) var(--ease-out-soft);
+  }
+  .book-btn:hover .book-btn__badge { background: var(--c-bg); color: var(--c-brass); }
+</style>

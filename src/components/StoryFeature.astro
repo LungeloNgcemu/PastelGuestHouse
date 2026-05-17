@@ -1,0 +1,78 @@
+---
+import veranda from '~/assets/images/veranda.jpg';
+import viewCBD from '~/assets/images/view-cbd.jpg';
+import FramedImage from '~/components/FramedImage.astro';
+---
+
+<section class="story section" id="story">
+  <div class="container story__grid">
+    <div class="story__text reveal">
+      <p class="eyebrow"><span class="section-num">01</span>The house</p>
+      <h2 class="story__title reveal title-reveal">A century-old colonial on the Berea ridge — kept softly, kept honestly.</h2>
+      <p class="story__lead">
+        Pastel sits on a quiet street in Musgrave, high enough on the Berea to see the city and the bay over the trees.
+      </p>
+      <p class="story__body">
+        The house was built in 1903 — pressed-tin ceilings, sash windows, wide-plank floors. It has been a home and a guesthouse in turn, but the bones are unchanged. We've kept the period detail and softened the rest in pastels — dusty pink, warm cream, blush — so that what's left feels less like a hotel and more like a slow Sunday at someone's grandmother's house.
+      </p>
+    </div>
+
+    <div class="story__images" data-stagger="120">
+      <FramedImage
+        class="story__img story__img--tall"
+        src={veranda}
+        alt="The wrap-around veranda with cane chairs and soft pastel walls."
+        widths={[480, 800, 1100]}
+        sizes="(min-width: 900px) 40vw, 100vw"
+        number="01"
+        caption="Veranda · Cane &amp; pastel"
+        aspectRatio="3 / 4"
+      />
+      <FramedImage
+        class="story__img story__img--wide"
+        src={viewCBD}
+        alt="View toward the Durban CBD and beachfront from the Berea ridge."
+        widths={[480, 800, 1100]}
+        sizes="(min-width: 900px) 40vw, 100vw"
+        number="02"
+        caption="Eastward view · CBD &amp; bay"
+        aspectRatio="4 / 5"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .story__grid {
+    display: grid;
+    gap: var(--s-8);
+  }
+
+  .story__title {
+    margin-block: var(--s-4) var(--s-5);
+  }
+
+  .story__lead {
+    font-size: var(--t-lead);
+    color: var(--c-ink);
+    margin-bottom: var(--s-5);
+  }
+
+  .story__body { color: var(--c-ink-muted); }
+
+  .story__images {
+    display: grid;
+    gap: var(--s-4);
+    grid-template-columns: 1fr 1fr;
+  }
+  .story__img--tall { grid-row: span 2; }
+  .story__img--wide { margin-top: var(--s-8); }
+
+  @media (min-width: 900px) {
+    .story__grid {
+      grid-template-columns: 1fr 1.1fr;
+      gap: var(--s-9);
+      align-items: center;
+    }
+  }
+</style>

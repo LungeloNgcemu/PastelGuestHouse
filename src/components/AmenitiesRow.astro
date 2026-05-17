@@ -1,0 +1,208 @@
+---
+import { amenities } from '~/data/amenities';
+import AmenityIcon from '~/components/AmenityIcon.astro';
+---
+
+<section class="amen section">
+  <div class="container">
+    <div class="amen__head reveal">
+      <p class="eyebrow"><span class="section-num">04</span>What's here</p>
+      <h2 class="amen__title reveal title-reveal">Quietly considered.</h2>
+      <p class="lead">Everything you'd want from a small heritage guesthouse — without anything you wouldn't.</p>
+    </div>
+
+    <ul class="amen__grid" data-stagger="55">
+      {amenities.map((a, i) => (
+        <li class="amen__item reveal" style={`--i: ${i};`}>
+          <span class="amen__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+
+          <span class="amen__bracket bracket--tl" aria-hidden="true"></span>
+          <span class="amen__bracket bracket--br" aria-hidden="true"></span>
+
+          <span class="amen__icon" aria-hidden="true">
+            <AmenityIcon name={a.icon} />
+          </span>
+
+          <h3 class="amen__name">{a.title}</h3>
+          <span class="amen__bar" aria-hidden="true"></span>
+          <p class="amen__detail">{a.detail}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="amen__foot reveal">
+      <span class="amen__foot-rule" aria-hidden="true"></span>
+      <p class="amen__note">
+        Need something not listed?
+        <em>Just ask.</em>
+        We keep it simple — and personal.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .amen__head { margin-bottom: var(--s-8); max-width: 48ch; }
+  .amen__title { margin-block: var(--s-3) var(--s-4); }
+
+  .amen__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--c-line);
+    border: 1px solid var(--c-line);
+  }
+
+  .amen__item {
+    position: relative;
+    background: var(--c-bg);
+    padding: var(--s-6) var(--s-5) var(--s-6) var(--s-5);
+    overflow: hidden;
+    transition: background 400ms var(--ease-out-soft);
+    isolation: isolate;
+  }
+
+  .amen__item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(190, 122, 138, 0.06), rgba(201, 160, 130, 0.05));
+    opacity: 0;
+    transition: opacity 500ms var(--ease-out-soft);
+    z-index: -1;
+  }
+  .amen__item:hover::before { opacity: 1; }
+
+  .amen__num {
+    position: absolute;
+    top: var(--s-4);
+    right: var(--s-5);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--c-brass);
+    opacity: 0.7;
+    transition: opacity var(--dur-base) var(--ease-out-soft),
+                transform var(--dur-base) var(--ease-out-soft);
+  }
+  .amen__item:hover .amen__num {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+
+  .amen__bracket {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 380ms var(--ease-out-soft),
+                transform 380ms var(--ease-out-soft);
+  }
+  .amen__bracket.bracket--tl {
+    top: 0; left: 0;
+    border-top: 1px solid var(--c-brass);
+    border-left: 1px solid var(--c-brass);
+    transform: translate(4px, 4px);
+  }
+  .amen__bracket.bracket--br {
+    bottom: 0; right: 0;
+    border-bottom: 1px solid var(--c-brass);
+    border-right: 1px solid var(--c-brass);
+    transform: translate(-4px, -4px);
+  }
+  .amen__item:hover .amen__bracket {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  .amen__icon {
+    display: block;
+    width: 36px;
+    height: 36px;
+    color: var(--c-leaf);
+    margin-bottom: var(--s-5);
+    transition: color 380ms var(--ease-out-soft),
+                transform 600ms var(--ease-out-soft);
+  }
+  .amen__item:hover .amen__icon {
+    color: var(--c-brass);
+    transform: translateY(-3px) rotate(-4deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .amen__item:hover .amen__icon { transform: none; }
+  }
+
+  .amen__name {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-bottom: var(--s-3);
+    color: var(--c-ink);
+  }
+
+  .amen__bar {
+    display: block;
+    width: 22px;
+    height: 1px;
+    background: var(--c-brass);
+    margin-bottom: var(--s-3);
+    transition: width 500ms var(--ease-out-soft),
+                background 380ms var(--ease-out-soft);
+  }
+  .amen__item:hover .amen__bar {
+    width: 48px;
+    background: var(--c-leaf);
+  }
+
+  .amen__detail {
+    color: var(--c-ink-muted);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .amen__foot {
+    display: flex;
+    align-items: center;
+    gap: var(--s-5);
+    margin-top: var(--s-7);
+  }
+  .amen__foot-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--c-line);
+    max-width: 80px;
+  }
+  .amen__note {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--c-ink-muted);
+    font-style: normal;
+  }
+  .amen__note em {
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--c-leaf);
+    font-size: 1.02em;
+    margin-inline: 2px;
+  }
+
+  @media (min-width: 600px) {
+    .amen__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 900px) {
+    .amen__grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  @media (max-width: 540px) {
+    .amen__item { padding: var(--s-5) var(--s-4); }
+    .amen__icon { width: 30px; height: 30px; margin-bottom: var(--s-4); }
+    .amen__name { font-size: 1.05rem; }
+    .amen__foot { gap: var(--s-3); margin-top: var(--s-6); }
+    .amen__note { font-size: 0.82rem; }
+  }
+</style>

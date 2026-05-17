@@ -1,0 +1,70 @@
+---
+---
+
+<button type="button" class="back-top" aria-label="Back to top" data-back-top>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+    <path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<script>
+  function initBackToTop() {
+    const btn = document.querySelector<HTMLButtonElement>('[data-back-top]');
+    if (!btn || btn.dataset.bound) return;
+    btn.dataset.bound = 'true';
+
+    const onScroll = () => {
+      btn.classList.toggle('is-visible', window.scrollY > 600);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    btn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'auto'
+          : 'smooth',
+      });
+    });
+  }
+
+  initBackToTop();
+  document.addEventListener('astro:page-load', initBackToTop);
+</script>
+
+<style>
+  .back-top {
+    position: fixed;
+    z-index: 55;
+    left: max(var(--s-5), env(safe-area-inset-left));
+    bottom: max(var(--s-5), env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(61, 42, 46, 0.12);
+    background: rgba(251, 246, 241, 0.85);
+    backdrop-filter: blur(10px);
+    color: var(--c-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+    pointer-events: none;
+    box-shadow: 0 8px 24px -10px rgba(61, 42, 46, 0.25);
+    transition: opacity var(--dur-base) var(--ease-out-soft),
+                transform var(--dur-base) var(--ease-out-soft),
+                background var(--dur-fast) var(--ease-out-soft);
+  }
+  .back-top.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .back-top:hover { background: var(--c-bg); }
+
+  @media (max-width: 540px) {
+    .back-top { display: none; }
+  }
+</style>

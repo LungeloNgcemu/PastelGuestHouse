@@ -1,0 +1,137 @@
+---
+---
+
+<form class="newsletter" data-newsletter novalidate>
+  <label class="newsletter__label" for="newsletter-email">Notes from the veranda</label>
+  <p class="newsletter__hint">Seasonal news and quiet promo codes. No spam, ever.</p>
+
+  <div class="newsletter__field">
+    <input
+      id="newsletter-email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      inputmode="email"
+      placeholder="you@example.com"
+      required
+    />
+    <button type="submit" aria-label="Subscribe">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <p class="newsletter__success" role="status" aria-live="polite" data-newsletter-success>
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+      <path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Subscribed. Look out for a confirmation in your inbox.
+  </p>
+</form>
+
+<script>
+  const forms = document.querySelectorAll<HTMLFormElement>('[data-newsletter]');
+  forms.forEach((form) => {
+    if (form.dataset.bound) return;
+    form.dataset.bound = 'true';
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = form.querySelector<HTMLInputElement>('input[type="email"]');
+      const success = form.querySelector<HTMLElement>('[data-newsletter-success]');
+      if (!input || !success) return;
+      if (!input.checkValidity()) {
+        input.focus();
+        return;
+      }
+      form.classList.add('is-success');
+      input.value = '';
+    });
+  });
+</script>
+
+<style>
+  .newsletter {
+    position: relative;
+    max-width: 28rem;
+  }
+
+  .newsletter__label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    margin-bottom: var(--s-2);
+    color: inherit;
+  }
+
+  .newsletter__hint {
+    font-size: 0.82rem;
+    color: inherit;
+    opacity: 0.7;
+    margin-bottom: var(--s-4);
+  }
+
+  .newsletter__field {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    border: 1px solid rgba(251, 246, 241, 0.25);
+    border-radius: 999px;
+    background: rgba(251, 246, 241, 0.06);
+    overflow: hidden;
+    transition: border-color var(--dur-fast) var(--ease-out-soft),
+                background var(--dur-fast) var(--ease-out-soft);
+  }
+  .newsletter__field:focus-within {
+    border-color: var(--c-leaf-soft);
+    background: rgba(251, 246, 241, 0.10);
+  }
+
+  .newsletter__field input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 0.85rem 1.1rem;
+    color: inherit;
+    font-size: 1rem;
+    width: 100%;
+  }
+  .newsletter__field input::placeholder { color: rgba(251, 246, 241, 0.45); }
+  .newsletter__field input:focus { outline: none; }
+
+  .newsletter__field button {
+    width: 48px;
+    background: transparent;
+    border: none;
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--dur-fast) var(--ease-out-soft),
+                background var(--dur-fast) var(--ease-out-soft);
+  }
+  .newsletter__field button:hover {
+    background: rgba(251, 246, 241, 0.12);
+    transform: translateX(2px);
+  }
+
+  .newsletter__success {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--s-3);
+    font-size: 0.85rem;
+    color: var(--c-leaf-soft);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 400ms var(--ease-out-soft),
+                transform 400ms var(--ease-out-soft);
+  }
+  .newsletter.is-success .newsletter__success {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .newsletter.is-success .newsletter__field {
+    border-color: var(--c-leaf-soft);
+  }
+</style>

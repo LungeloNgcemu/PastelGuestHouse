@@ -1,0 +1,95 @@
+---
+import { site } from '~/data/site';
+
+const phrases = [
+  `Established ${site.established}`,
+  `Now booking for ${new Date().toLocaleString('default', { month: 'long', year: 'numeric' })}`,
+  `Book direct & save ${site.directDiscountPct}%`,
+  'Musgrave · Berea · Durban',
+  'Views of the bay & CBD',
+  '10 minutes to the beachfront',
+];
+
+// We render the phrase set three times in a single track so the CSS
+// animation can loop seamlessly without a visible reset.
+const sequence = [...phrases, ...phrases, ...phrases];
+---
+
+<section class="marquee" aria-label="Highlights">
+  <div class="marquee__track">
+    {sequence.map((phrase) => (
+      <span class="marquee__item">
+        <span aria-hidden="true" class="marquee__dot"></span>
+        {phrase}
+      </span>
+    ))}
+  </div>
+</section>
+
+<style>
+  .marquee {
+    background: var(--c-leaf-deep);
+    color: var(--c-bg);
+    overflow: hidden;
+    position: relative;
+    border-block: 1px solid rgba(251, 246, 241, 0.08);
+  }
+  .marquee::before,
+  .marquee::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 80px;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .marquee::before {
+    left: 0;
+    background: linear-gradient(to right, var(--c-leaf-deep), transparent);
+  }
+  .marquee::after {
+    right: 0;
+    background: linear-gradient(to left, var(--c-leaf-deep), transparent);
+  }
+
+  .marquee__track {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-7);
+    padding-block: var(--s-4);
+    white-space: nowrap;
+    animation: marquee 38s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee__item {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--c-leaf-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-4);
+  }
+
+  .marquee__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--c-brass);
+    flex-shrink: 0;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(calc(-100% / 3)); }
+  }
+
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track { animation: none; }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import { rooms } from '~/data/rooms';
+import RoomCard from '~/components/RoomCard.astro';
+---
+
+<section class="rooms-teaser section">
+  <div class="container">
+    <div class="rooms-teaser__head reveal">
+      <p class="eyebrow"><span class="section-num">02</span>Where you'll stay</p>
+      <h2 class="rooms-teaser__title reveal title-reveal">Two rooms. Both quiet, both for guests.</h2>
+      <p class="lead">
+        A wide double with bay views and period detail, and a quiet single across the hall. Both calm, both warmly priced, both in the same century-old house.
+      </p>
+    </div>
+
+    <div class="rooms-teaser__list" data-stagger="100">
+      {rooms.map((room, i) => (
+        <RoomCard room={room} flip={i % 2 === 1} index={i + 1} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .rooms-teaser__head { margin-bottom: var(--s-9); max-width: 56ch; }
+  .rooms-teaser__title { margin-block: var(--s-3) var(--s-4); }
+
+  .rooms-teaser__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-10);
+  }
+</style>

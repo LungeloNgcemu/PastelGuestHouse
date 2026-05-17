@@ -1,0 +1,260 @@
+---
+import { Image } from 'astro:assets';
+import facade from '~/assets/images/facade.jpg';
+import { site } from '~/data/site';
+import BookButton from '~/components/BookButton.astro';
+---
+
+<section class="hero" aria-label="Welcome">
+  <div class="hero__media" data-parallax="0.18" data-parallax-max="60">
+    <div class="hero__kb ken-burns">
+      <Image
+        src={facade}
+        alt="The 1903 Pastel Guest House facade in Musgrave, Berea, Durban."
+        widths={[640, 960, 1280, 1920, 2400]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="hero__veil" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero__inner container">
+    <p class="eyebrow hero__eyebrow fade-in">
+      <span class="hero__mark" aria-hidden="true"></span>
+      Pastel Guest House · Musgrave, Berea
+    </p>
+
+    <h1 class="hero__title fade-in delay-1">
+      A 1903 house on the Berea —
+      <em>looking out to the bay.</em>
+    </h1>
+
+    <p class="hero__lead fade-in delay-2">
+      Soft pastel rooms in a working colonial guesthouse.
+      Ten minutes to the beachfront, a world from the noise of it.
+    </p>
+
+    <div class="hero__actions fade-in delay-3">
+      <BookButton size="lg" variant="on-image" label={`Book on WhatsApp`} />
+      <a href="/rooms" class="hero__rooms">See the rooms →</a>
+    </div>
+  </div>
+
+  <a href="#story" class="hero__scroll fade-in delay-4" aria-label="Scroll to story">
+    <span></span>
+  </a>
+
+  <aside class="hero__stamp fade-in delay-4" aria-label="Establishment mark">
+    <span class="hero__stamp-bracket hero__stamp-bracket--tl" aria-hidden="true"></span>
+    <span class="hero__stamp-bracket hero__stamp-bracket--br" aria-hidden="true"></span>
+    <p class="hero__stamp-row">
+      <span class="hero__stamp-label">Estd.</span>
+      <span class="hero__stamp-value">{site.established}</span>
+    </p>
+    <span class="hero__stamp-rule" aria-hidden="true"></span>
+    <p class="hero__stamp-row">
+      <span class="hero__stamp-label">Lat.</span>
+      <span class="hero__stamp-value">29.85°S</span>
+    </p>
+    <p class="hero__stamp-row">
+      <span class="hero__stamp-label">Lng.</span>
+      <span class="hero__stamp-value">31.00°E</span>
+    </p>
+  </aside>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    color: var(--c-bg);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    padding-block: 0 var(--s-9);
+  }
+
+  .hero__media {
+    position: absolute;
+    inset: -8% 0;
+  }
+
+  .hero__kb,
+  .hero__kb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+  }
+
+  .hero__veil {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg,
+        rgba(61, 42, 46, 0.50) 0%,
+        rgba(61, 42, 46, 0.12) 30%,
+        rgba(61, 42, 46, 0.10) 48%,
+        rgba(61, 42, 46, 0.72) 100%);
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    padding-top: var(--nav-h);
+  }
+
+  .hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    color: var(--c-leaf-soft);
+    margin-bottom: var(--s-5);
+  }
+  .hero__mark {
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--c-brass);
+    margin-right: var(--s-3);
+  }
+
+  .hero__title {
+    font-size: var(--t-display);
+    font-weight: 300;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    color: var(--c-bg);
+    max-width: 18ch;
+    margin-bottom: var(--s-6);
+    text-wrap: balance;
+  }
+  .hero__title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--c-leaf-soft);
+  }
+
+  .hero__lead {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.45rem);
+    line-height: 1.4;
+    color: rgba(251, 246, 241, 0.92);
+    max-width: 38ch;
+    margin-bottom: var(--s-7);
+  }
+
+  .hero__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--s-5);
+  }
+
+  .hero__rooms {
+    color: var(--c-bg);
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+    font-size: 0.95rem;
+  }
+  .hero__rooms:hover { color: var(--c-leaf-soft); }
+
+  .hero__scroll {
+    display: none;
+    position: absolute;
+    left: 50%;
+    bottom: var(--s-5);
+    z-index: 1;
+    width: 28px;
+    height: 44px;
+    transform: translateX(-50%);
+  }
+  .hero__scroll span {
+    display: block;
+    width: 1px;
+    height: 40px;
+    margin: 0 auto;
+    background: linear-gradient(to bottom, transparent 0%, var(--c-bg) 50%, transparent 100%);
+    animation: scroll-hint 2.4s ease-in-out infinite;
+  }
+  @keyframes scroll-hint {
+    0%, 100% { opacity: 0.3; transform: translateY(-6px); }
+    50% { opacity: 1; transform: translateY(6px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__scroll span { animation: none; }
+  }
+
+  @media (min-width: 800px) {
+    .hero__scroll { display: block; }
+  }
+
+  /* ── Editorial coordinates stamp ──────────────────────── */
+  .hero__stamp {
+    display: none;
+    position: absolute;
+    z-index: 1;
+    right: var(--gutter);
+    bottom: var(--s-7);
+    padding: var(--s-4) var(--s-5);
+    color: var(--c-bg);
+    background: rgba(61, 42, 46, 0.28);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(251, 246, 241, 0.16);
+    min-width: 180px;
+  }
+  .hero__stamp-bracket {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+  }
+  .hero__stamp-bracket--tl {
+    top: -1px; left: -1px;
+    border-top: 1px solid var(--c-brass);
+    border-left: 1px solid var(--c-brass);
+  }
+  .hero__stamp-bracket--br {
+    bottom: -1px; right: -1px;
+    border-bottom: 1px solid var(--c-brass);
+    border-right: 1px solid var(--c-brass);
+  }
+  .hero__stamp-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s-4);
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+  .hero__stamp-label {
+    text-transform: uppercase;
+    letter-spacing: var(--ls-wide);
+    font-size: 0.66rem;
+    color: var(--c-leaf-soft);
+    font-weight: 500;
+  }
+  .hero__stamp-value {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.95rem;
+    color: var(--c-bg);
+    letter-spacing: 0;
+  }
+  .hero__stamp-rule {
+    display: block;
+    height: 1px;
+    background: var(--c-brass);
+    opacity: 0.5;
+    margin-block: var(--s-3);
+  }
+
+  @media (min-width: 1100px) {
+    .hero__stamp { display: block; }
+  }
+</style>

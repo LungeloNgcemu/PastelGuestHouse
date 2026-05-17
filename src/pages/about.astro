@@ -1,0 +1,208 @@
+---
+import Base from '~/layouts/Base.astro';
+import lounge from '~/assets/images/lounge.jpg';
+import facade from '~/assets/images/facade.jpg';
+import viewCBD from '~/assets/images/view-cbd.jpg';
+import { site } from '~/data/site';
+import DirectDiscountBand from '~/components/DirectDiscountBand.astro';
+import FramedImage from '~/components/FramedImage.astro';
+---
+
+<Base
+  title="About"
+  description="Pastel Guest House is a working 1903 colonial guesthouse in Musgrave, Berea — softly kept, owner-run, ten minutes from the beachfront."
+>
+  <header class="page-head section">
+    <div class="container-narrow">
+      <p class="eyebrow">About</p>
+      <h1 class="page-head__title reveal title-reveal">A century-old house,<br/><em>still keeping guests.</em></h1>
+      <p class="lead">
+        Pastel is a family-run colonial guesthouse on a quiet street in Musgrave, high on the Berea ridge. The bones are 1903 — pressed-tin, sash windows, wide-plank floors. The rest we've softened in pastels and kept as honest as we know how.
+      </p>
+
+      <div class="page-head__stats reveal" aria-label="At a glance">
+        <div class="stat">
+          <span class="stat__label">Rooms</span>
+          <span class="stat__value">Two</span>
+          <span class="stat__meta">Double &amp; Single</span>
+        </div>
+        <span class="page-head__stats-rule" aria-hidden="true"></span>
+        <div class="stat">
+          <span class="stat__label">Located</span>
+          <span class="stat__value">Musgrave</span>
+          <span class="stat__meta">Berea, Durban</span>
+        </div>
+        <span class="page-head__stats-rule" aria-hidden="true"></span>
+        <div class="stat">
+          <span class="stat__label">Established</span>
+          <span class="stat__value">{site.established}</span>
+          <span class="stat__meta">A working colonial</span>
+        </div>
+        <span class="page-head__stats-rule" aria-hidden="true"></span>
+        <div class="stat">
+          <span class="stat__label">From</span>
+          <span class="stat__value">R300</span>
+          <span class="stat__meta">Per night, single</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="story section">
+    <div class="container story__grid">
+      <div class="story__col reveal">
+        <span class="hairline" aria-hidden="true"></span>
+        <h2 class="story__h">What returning guests come back for</h2>
+        <p class="dropcap">Look at the reviews and the same words come back: <em>quiet, kind, homely, the view</em>. We are not a hotel. We are a small heritage guesthouse that treats every booking like a conversation — short enough to remember your name, careful enough to make sure your room is exactly as it should be.</p>
+        <p>The house has been kept softly. Period mouldings, sash windows, wooden floors that creak gently underfoot — and a colour scheme of dusty pinks, warm creams and gentle blush that does most of the calming for you.</p>
+      </div>
+      <FramedImage
+        class="story__media"
+        src={lounge}
+        alt="The shared lounge at Pastel, warm and soft in afternoon light."
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 900px) 45vw, 100vw"
+        number="01"
+        caption="Shared lounge · Period detail"
+        aspectRatio="4 / 5"
+      />
+    </div>
+  </section>
+
+  <section class="story story--flip section">
+    <div class="container story__grid">
+      <FramedImage
+        class="story__media"
+        src={viewCBD}
+        alt="View toward the Durban CBD and bay from the Berea ridge."
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 900px) 45vw, 100vw"
+        number="02"
+        caption="Eastward view · CBD &amp; bay"
+        aspectRatio="4 / 5"
+      />
+      <div class="story__col reveal">
+        <span class="hairline" aria-hidden="true"></span>
+        <h2 class="story__h">Where you are</h2>
+        <p>Musgrave sits high on the Berea — high enough that every veranda window in the house looks east, across the rooftops, to the CBD and the bay beyond. You can see the harbour cranes on a clear day.</p>
+        <p>The beachfront is ten minutes down the hill. Musgrave Centre is a short walk for groceries, coffee shops, restaurants and the usual essentials. The N3 is close enough for King Shaka airport, far enough to never hear it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="story section">
+    <div class="container story__grid">
+      <div class="story__col reveal">
+        <span class="hairline" aria-hidden="true"></span>
+        <h2 class="story__h">Direct is better</h2>
+        <p>You can find us on Facebook and the usual platforms, but the room is the same and the welcome is the same — and the price is meaningfully better when you book direct.</p>
+        <p>Send a WhatsApp from this site and we'll apply our standing <strong>{site.directDiscountPct}% direct-guest discount</strong>. No platform fee, no surprise add-ons, no pretending you're a booking number.</p>
+      </div>
+      <FramedImage
+        class="story__media"
+        src={facade}
+        alt="The 1903 facade with period detail and pastel walls."
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 900px) 45vw, 100vw"
+        number="03"
+        caption="Approach · The 1903 facade"
+        aspectRatio="4 / 5"
+      />
+    </div>
+  </section>
+
+  <DirectDiscountBand />
+</Base>
+
+<style>
+  .page-head { padding-block: clamp(5rem, 4rem + 6vw, 10rem) clamp(2rem, 1.5rem + 2vw, 4rem); }
+  .page-head__title {
+    margin-block: var(--s-4) var(--s-5);
+    text-wrap: balance;
+  }
+  .page-head__title em { font-style: italic; font-weight: 400; color: var(--c-leaf); }
+
+  .page-head__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-5);
+    margin-top: var(--s-7);
+    padding: var(--s-5) var(--s-6);
+    background: var(--c-bg-soft);
+    border: 1px solid var(--c-line);
+    position: relative;
+  }
+  .page-head__stats::before,
+  .page-head__stats::after {
+    content: "";
+    position: absolute;
+    width: 16px; height: 16px;
+  }
+  .page-head__stats::before {
+    top: 0; left: 0;
+    border-top: 1px solid var(--c-brass);
+    border-left: 1px solid var(--c-brass);
+  }
+  .page-head__stats::after {
+    bottom: 0; right: 0;
+    border-bottom: 1px solid var(--c-brass);
+    border-right: 1px solid var(--c-brass);
+  }
+  .page-head__stats-rule {
+    width: 1px;
+    background: var(--c-brass);
+    opacity: 0.3;
+    align-self: stretch;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .stat__label {
+    font-size: 0.66rem;
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--c-ink-muted);
+    font-weight: 500;
+  }
+  .stat__value {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.4rem, 1rem + 1vw, 1.8rem);
+    color: var(--c-leaf);
+    letter-spacing: -0.015em;
+    line-height: 1.05;
+    margin-top: 4px;
+  }
+  .stat__meta {
+    margin-top: 4px;
+    font-size: 0.72rem;
+    color: var(--c-ink-muted);
+    letter-spacing: 0.02em;
+  }
+  @media (max-width: 720px) {
+    .page-head__stats-rule { display: none; }
+    .page-head__stats { gap: var(--s-4) var(--s-5); }
+    .stat { flex: 1 1 45%; }
+  }
+
+  .story__grid {
+    display: grid;
+    gap: var(--s-7);
+    align-items: center;
+  }
+
+  .story__h { margin-bottom: var(--s-5); }
+
+  .story__col p { margin-bottom: var(--s-4); color: var(--c-ink-muted); max-width: 60ch; }
+  .story__col p em { font-style: italic; color: var(--c-ink); }
+
+  @media (min-width: 900px) {
+    .story__grid { grid-template-columns: 1.05fr 1fr; gap: var(--s-9); }
+    .story--flip .story__col { order: 2; }
+  }
+</style>

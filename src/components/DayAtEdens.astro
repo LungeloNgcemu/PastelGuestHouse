@@ -1,0 +1,215 @@
+---
+import { day } from '~/data/day';
+import FramedImage from '~/components/FramedImage.astro';
+---
+
+<section class="day section">
+  <div class="container">
+    <header class="day__head reveal">
+      <p class="eyebrow"><span class="section-num">03</span>A day here</p>
+      <h2 class="day__h reveal title-reveal">From first light to lamplight.</h2>
+      <p class="lead">
+        Take it as a starting point, not a schedule. Most guests rearrange this within an hour of arriving.
+      </p>
+    </header>
+
+    <ol class="day__list">
+      {day.map((m, i) => (
+        <>
+          {i > 0 && (
+            <li class="day__break reveal" aria-hidden="true">
+              <span class="day__break-rule"></span>
+              <span class="day__break-dot"></span>
+              <span class="day__break-rule"></span>
+            </li>
+          )}
+
+          <li class:list={['day__row', { 'day__row--flip': i % 2 === 1 }]}>
+            <FramedImage
+              class="day__media"
+              src={m.image}
+              alt={m.imageAlt}
+              widths={[480, 800, 1200, 1600]}
+              sizes="(min-width: 900px) 48vw, 100vw"
+              number={String(i + 1).padStart(2, '0')}
+              caption={m.imageCaption}
+              aspectRatio="4 / 5"
+              loading="lazy"
+            />
+
+            <div class="day__text reveal">
+              <p class="day__kicker">
+                <span class="day__kicker-rule" aria-hidden="true"></span>
+                <span class="day__num">0{i + 1}</span>
+                <span class="day__period">{m.period}</span>
+              </p>
+
+              <p class="day__time">
+                <span class="day__time-num">{m.time}</span>
+                <span class="day__time-meridiem">{m.meridiem}</span>
+              </p>
+
+              <h3 class="day__title reveal title-reveal">{m.title}</h3>
+
+              <p class="day__body">{m.body}</p>
+            </div>
+          </li>
+        </>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .day {
+    background: var(--c-bg);
+    position: relative;
+  }
+
+  .day__head {
+    margin-bottom: var(--s-9);
+    max-width: 52ch;
+  }
+  .day__h { margin-block: var(--s-3) var(--s-4); }
+
+  .day__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-9);
+  }
+
+  .day__row {
+    display: grid;
+    gap: var(--s-7);
+    align-items: center;
+  }
+
+  .day__media {
+    grid-row: auto;
+  }
+
+  .day__text {
+    max-width: 50ch;
+    padding-block: var(--s-3);
+  }
+
+  .day__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-3);
+    margin: 0 0 var(--s-5) 0;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--c-ink-muted);
+  }
+  .day__kicker-rule {
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--c-brass);
+  }
+  .day__num {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: var(--c-brass);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .day__period { color: var(--c-ink); font-weight: 500; }
+
+  .day__time {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--c-leaf);
+    line-height: 0.9;
+    margin: 0 0 var(--s-5) 0;
+    letter-spacing: -0.025em;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+  .day__time-num {
+    font-size: clamp(3.25rem, 2rem + 5vw, 5.5rem);
+  }
+  .day__time-meridiem {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-weight: 500;
+    font-size: 0.78rem;
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--c-brass);
+    margin-top: 0.6em;
+  }
+
+  .day__title {
+    font-size: var(--t-h2);
+    margin: 0 0 var(--s-4) 0;
+    color: var(--c-ink);
+  }
+
+  .day__body {
+    color: var(--c-ink-muted);
+    font-size: var(--t-body);
+    line-height: var(--lh-body);
+    margin: 0;
+  }
+
+  .day__break {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-3);
+    list-style: none;
+    margin: 0;
+    padding: var(--s-5) 0;
+  }
+  .day__break-rule {
+    width: clamp(40px, 12vw, 96px);
+    height: 1px;
+    background: var(--c-line);
+  }
+  .day__break-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--c-brass);
+    transform: rotate(45deg);
+    border-radius: 1px;
+  }
+
+  @media (min-width: 900px) {
+    .day__row {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s-9);
+    }
+    .day__row--flip .day__media { order: 2; }
+    .day__row--flip .day__text {
+      justify-self: end;
+      padding-left: var(--s-4);
+    }
+    .day__row:not(.day__row--flip) .day__text {
+      padding-left: var(--s-4);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .day__list { gap: var(--s-10); }
+  }
+
+  @media (max-width: 540px) {
+    .day__list { gap: var(--s-8); }
+    .day__time { margin-bottom: var(--s-4); }
+    .day__time-num { font-size: clamp(2.75rem, 11vw, 4rem); }
+    .day__break { padding: var(--s-3) 0; }
+    .day__break-rule { width: clamp(28px, 8vw, 60px); }
+  }
+</style>
